@@ -1,0 +1,110 @@
+user
+$ 
+mkdir -p Practical03
+user
+$ 
+cd Practical03
+user
+$ 
+cat > employees.txt << 'EOF'
+user
+$ 
+E101,Asha,IT,45000
+user
+$ 
+E102,Rohan,HR,38000
+user
+$ 
+E103,Meera,IT,52000
+user
+$ 
+E104,Arjun,Sales,41000
+user
+$ 
+E105,Neha,IT,48000
+user
+$ 
+E106,Kabir,HR,39000
+user
+$ 
+E107,Meera,IT,52000
+user
+$ 
+EOF
+user
+$ 
+grep ',IT,' employees.txt
+E101,Asha,IT,45000
+E103,Meera,IT,52000
+E105,Neha,IT,48000
+E107,Meera,IT,52000
+user
+$ 
+ls
+employees.txt
+user
+$ 
+cut -d',' -f2 employees.txt
+Asha
+Rohan
+Meera
+Arjun
+Neha
+Kabir
+Meera
+user
+$ 
+cut -d',' -f2,3 employees.txt
+Asha,IT
+Rohan,HR
+Meera,IT
+Arjun,Sales
+Neha,IT
+Kabir,HR
+Meera,IT
+user
+$ 
+sort -t',' -k2 employees.txt
+E104,Arjun,Sales,41000
+E101,Asha,IT,45000
+E106,Kabir,HR,39000
+E103,Meera,IT,52000
+E107,Meera,IT,52000
+E105,Neha,IT,48000
+E102,Rohan,HR,38000
+user
+$ 
+cut -d',' -f3 employees.txt | sort | uniq
+HR
+IT
+Sales
+user
+$ 
+cut -d',' -f3 employees.txt | sort | uniq -c
+      2 HR
+      4 IT
+      1 Sales
+user
+$ 
+wc -l employees.txt
+7 employees.txt
+user
+$ 
+wc -w employees.txt
+7 employees.txt
+user
+$ 
+wc -c employees.txt
+141 employees.txt
+user
+$ 
+grep ',IT,' employees.txt | cut -d',' -f2 > it_employees.txt
+user
+$ 
+cat it_employees.txt
+Asha
+Meera
+Neha
+Meera
+user
+$ 

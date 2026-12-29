@@ -1,0 +1,91 @@
+mitali@DESKTOP-KE38HTU:~$ pwd
+/home/mitali
+mitali@DESKTOP-KE38HTU:~$ ls
+OnlineShoppingSystem  marks.csv  server.log
+mitali@DESKTOP-KE38HTU:~$ mkdir LinuxLab
+mitali@DESKTOP-KE38HTU:~$ ls
+LinuxLab  OnlineShoppingSystem  marks.csv  server.log
+mitali@DESKTOP-KE38HTU:~$ mv marks.csv LinuxLab
+mitali@DESKTOP-KE38HTU:~$ ls
+LinuxLab  OnlineShoppingSystem  server.log
+mitali@DESKTOP-KE38HTU:~$ mv server.log LinuxLab
+mitali@DESKTOP-KE38HTU:~$ ls
+LinuxLab  OnlineShoppingSystem
+mitali@DESKTOP-KE38HTU:~$ cd LinuxLab
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ mkdir Practical4
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ mv server.log Practical4
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ ls
+Practical4  marks.csv
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ mv marks.csv Practical4
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ ls
+Practical4
+mitali@DESKTOP-KE38HTU:~/LinuxLab$ cd Practical4
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ cat > server.log << 'EOF'
+> 2026-12-01 INFO Login successful for user1
+> 2026-12-01 ERROR Disk space low on serverA
+> 2026-12-02 INFO Backup completed
+> 2026-12-02 WARNING High memory usage
+> 2026-12-03 ERROR Application failed to start
+> EOF
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ cat > marks.csv <<'EOF'
+> Roll,Name,Department,Marks
+> 1,Asha,IT,82
+> 2,Rohan,HR,68
+> 3,Meera,IT,91
+> 4,Arjun,Sales,74
+> 5,Neha,IT,56
+> EOF
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ sed -n '/ERROR/p' server.log
+2026-12-01 ERROR Disk space low on serverA
+2026-12-03 ERROR Application failed to start
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ sed 's/INFO/INFORMATION/g' server.log
+2026-12-01 INFORMATION Login successful for user1
+2026-12-01 ERROR Disk space low on serverA
+2026-12-02 INFORMATION Backup completed
+2026-12-02 WARNING High memory usage
+2026-12-03 ERROR Application failed to start
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ sed '/WARNING/d' server.log
+2026-12-01 INFO Login successful for user1
+2026-12-01 ERROR Disk space low on serverA
+2026-12-02 INFO Backup completed
+2026-12-03 ERROR Application failed to start
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ awk -F',' 'NR>1 {print $2, $4}' marks.csv
+Asha 82
+Rohan 68
+Meera 91
+Arjun 74
+Neha 56
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ awk -F',' 'NR>1 && $3=="IT"  {print $2, $4}' marks.csv
+Asha 82
+Meera 91
+Neha 56
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ awk -F',' 'NR>1 {sum+=  $4; count++} END {
+> if (count > 0) print "Average marks:", sum/count }' marks.csv
+Average marks: 74.2
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ awk '/ERROR/ {count++} END {print "Error count:", count}' server.log
+Error count: 2
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ { echo "IT Department Marks Report" awk -F',' 'NR>1 && $3=="IT" {print $2, $4}' marks.csv } > it_report.txt
+> cat it_report.txt
+> {
+>  echo "IT Department Marks Report"
+>  awk -F',' 'NR>1 && $3=="IT" {print $2, $4}' marks.csv
+> } > it_report.txt
+>
+> EoF
+> EOF
+> }
+IT Department Marks Report awk -F, NR>1 && $3=="IT" {print $2, $4} marks.csv }
+EoF: command not found
+EOF: command not found
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ {
+> echo "IT Department Marks Report"
+> awk -F',' 'NR>1 && $3=="IT"  {print $2, $4}' marks.csv
+> } > it_report.txt
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ cat it_report
+cat: it_report: No such file or directory
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$ cat it_report.txt
+IT Department Marks Report
+Asha 82
+Meera 91
+Neha 56
+mitali@DESKTOP-KE38HTU:~/LinuxLab/Practical4$

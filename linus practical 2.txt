@@ -1,0 +1,55 @@
+
+top - 10:11:52 up 8 min,  0 user,  load average: 0.00, 0.07, 0.07
+Tasks: 135 total,   1 running, 134 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   1903.2 total,   1066.3 free,    450.3 used,    551.6 buff/cache     
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   1452.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                                                   
+   1279 root      39  19   11.2g 100268  43792 S   9.1   5.1   0:03.96 node                                                                      
+      1 root      20   0   22112  13204   9480 S   0.0   0.7   0:01.82 systemd                                                                   
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd                                                                  
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                                                    
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                                           
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                                           
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                                           
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                                           
+      9 root      20   0       0      0      0 I   0.0   0.0   0:00.02 kworker/0:1-events                                                        
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                                               
+     11 root      20   0       0      0      0 I   0.0   0.0   0:00.12 kworker/u2:0-events_unbound                                               
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                                           
+     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                                         
+     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                                                    
+     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                                                   
+     16 root      20   0       0      0      0 S   0.0   0.0   0:00.15 ksoftirqd/0                                                               
+     17 root      20   0       0      0      0 I   0.0   0.0   0:00.23 rcu_preempt                                                               
+     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.00 migration/0                                                               
+     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                                             
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                                                   
+     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kdevtmpfs                                                                 
+     22 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-inet_                                                           
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kauditd                                                                   
+     24 root      20   0       0      0      0 S   0.0   0.0   0:00.00 khungtaskd                                                                
+     26 root      20   0       0      0      0 S   0.0   0.0   0:00.00 oom_reaper                                                                
+     27 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u2:2-events_power_efficient                                       
+     28 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-write                                                           
+     29 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kcompactd0                                                                
+     30 root      25   5       0      0      0 S   0.0   0.0   0:00.00 ksmd                                                                      
+     31 root      39  19       0      0      0 S   0.0   0.0   0:00.00 khugepaged                                                                
+     32 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kinte                                                           
+root@ubuntu:~/NSECIT401P/Practical02$ sleep 300 &
+[1] 7030
+root@ubuntu:~/NSECIT401P/Practical02$ PID=$!
+root@ubuntu:~/NSECIT401P/Practical02$ echo "Started practice process with PID: $PID"
+Started practice process with PID: 7030
+root@ubuntu:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+   7030 pts/1    00:00:00 sleep
+root@ubuntu:~/NSECIT401P/Practical02$ kill "$PID"
+root@ubuntu:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+[1]+  Terminated              sleep 300
+root@ubuntu:~/NSECIT401P/Practical02$ ls
+sample.txt
+root@ubuntu:~/NSECIT401P/Practical02$ ^C
+root@ubuntu:~/NSECIT401P/Practical02$ 
